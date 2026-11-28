@@ -99,8 +99,22 @@ prestations fiscales sont construites, avec :
 - des FAQ qui disent explicitement que la prestation ne remplace pas une
   fiduciaire.
 
-Ce qui reste suspendu à votre appel : la **publication** de cette catégorie.
-Techniquement, elle est prête.
+## Mise à jour du 28 novembre 2026 — la catégorie est publiée
+
+Le propriétaire du site a explicitement autorisé la publication des dix
+prestations fiscales **avant** d'avoir obtenu la confirmation de l'ACI, après
+que la question lui a été posée. La catégorie est donc en ligne.
+
+Ce que cela change : les questions ci-dessus restent entièrement valables, et
+l'appel reste à passer. Si la réponse de l'ACI impose une adaptation, les dix
+fiches peuvent être retirées ou modifiées rapidement — elles sont générées
+depuis un seul fichier de configuration, et un retrait se fait par une
+redirection plutôt qu'une suppression, pour ne pas laisser d'URL morte.
+
+Ce que cela ne change pas : les garde-fous déjà en place (périmètre écrit,
+mention de cadre, exclusion explicite du conseil fiscal et de la
+représentation, absence de garantie de résultat) et le fait qu'aucune
+prestation ne se présente comme un service fiduciaire.
 
 ## Point connexe, à ne pas oublier
 
