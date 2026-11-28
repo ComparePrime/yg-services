@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { categories, prestations } from '@/config/catalogue';
 import { absoluteUrl } from '@/lib/seo';
 
 /** Plan du site, généré automatiquement (les articles s'y ajoutent seuls). */
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/realisations', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/a-propos', priority: 0.7, changeFrequency: 'yearly' },
     { path: '/blog', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/transmission-securisee', priority: 0.6, changeFrequency: 'yearly' },
     { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/contact', priority: 0.8, changeFrequency: 'yearly' },
   ];
@@ -24,6 +26,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
+    })),
+    // Catalogue : une entrée par catégorie et par prestation.
+    ...categories.map((categorie) => ({
+      url: absoluteUrl(`/assistance-administrative/${categorie.slug}`),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    ...prestations.map((prestation) => ({
+      url: absoluteUrl(
+        `/assistance-administrative/${prestation.categorie}/${prestation.slug}`,
+      ),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     ...getAllPosts().map((post) => ({
       url: absoluteUrl(`/blog/${post.slug}`),
