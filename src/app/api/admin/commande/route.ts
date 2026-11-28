@@ -1,14 +1,26 @@
 import { NextResponse } from 'next/server';
 import { majCommande, STATUTS_COMMANDE, STATUTS_PAIEMENT } from '@/lib/store';
+import { adminAutorise } from '@/lib/admin-auth';
 
 export const runtime = 'nodejs';
 
 /**
  * Mise à jour d'une commande depuis le tableau de bord.
- * L'accès est contrôlé en amont par le middleware ; cette route refait
- * néanmoins la validation des valeurs reçues.
+ * L'accès est contrôlé deux fois — par le proxy et ici — et les valeurs
+ * reçues sont revalidées dans tous les cas.
  */
 export async function POST(request: Request) {
+  // Second contrôle, indépendant du proxy. Voir src/lib/admin-auth.ts.
+  if (!(await adminAutorise())) {
+    return new Response('Authentification necessaire.', {
+      status: 401,
+      headers: {
+        'WWW-Authenticate': 'Basic realm="YG Services commandes", charset="UTF-8"',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
   const formulaire = await request.formData();
   const reference = String(formulaire.get('reference') ?? '').trim();
   const statut = String(formulaire.get('statut') ?? '').trim();

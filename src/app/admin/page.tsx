@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { getCategorie, getOption } from '@/config/catalogue';
 import { getModalite, getZone, deplacement } from '@/config/intervention';
@@ -13,6 +14,7 @@ import {
   type Commande,
 } from '@/lib/store';
 import { progressionSeuil } from '@/lib/alerte-tva';
+import { adminAutorise } from '@/lib/admin-auth';
 
 export const metadata: Metadata = {
   title: { absolute: 'Commandes — YG Services' },
@@ -44,6 +46,10 @@ const couleurStatut: Record<string, string> = {
 };
 
 export default async function AdminPage() {
+  // Second contrôle, indépendant du proxy : la page refuse de se rendre
+  // sans identifiants valides. Voir src/lib/admin-auth.ts.
+  if (!(await adminAutorise())) notFound();
+
   const [commandes, chiffres, pilote] = await Promise.all([
     listerCommandes(),
     chiffreAffaires(),

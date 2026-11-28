@@ -105,13 +105,35 @@ export async function POST(request: Request) {
     paiement: 'en-attente',
   };
 
-  // L'enregistrement passe AVANT l'envoi des courriels : une commande ne
-  // doit pas dépendre de la bonne réception d'un message. Si l'écriture
-  // échoue, la commande est refusée plutôt que perdue en silence.
+  /**
+   * Deux chemins indépendants, et c'est volontaire : le stockage et le
+   * courriel se couvrent mutuellement.
+   *
+   * L'enregistrement est tenté d'abord, parce qu'il alimente le tableau de
+   * bord et le suivi du chiffre d'affaires. Mais un échec de stockage ne
+   * refuse PAS la commande : le courriel reste le filet de sécurité, et
+   * refuser serait une régression par rapport au fonctionnement précédent.
+   *
+   * La commande n'est refusée que si les DEUX chemins échouent. Dans ce
+   * cas seulement, le client est averti et rien ne lui est promis à tort.
+   */
+  let enregistree = true;
   try {
     await enregistrerCommande(commande);
   } catch (error) {
-    console.error('[commande] Échec de l’enregistrement', error);
+    console.error('[commande] Échec de l’enregistrement, repli sur le courriel', error);
+    enregistree = false;
+  }
+
+  let courrielsEnvoyes = true;
+  try {
+    await deliverOrder(payload, reference);
+  } catch (error) {
+    console.error('[commande] Échec de l’acheminement', error);
+    courrielsEnvoyes = false;
+  }
+
+  if (!enregistree && !courrielsEnvoyes) {
     return NextResponse.json(
       {
         ok: false,
@@ -122,15 +144,12 @@ export async function POST(request: Request) {
     );
   }
 
-  // Les courriels suivent. Un échec d'acheminement est signalé au client
-  // mais la commande reste enregistrée : elle sera retrouvée au tableau
-  // de bord, ce qui n'était pas le cas auparavant.
-  let courrielsEnvoyes = true;
-  try {
-    await deliverOrder(payload, reference);
-  } catch (error) {
-    console.error('[commande] Échec de l’acheminement', error);
-    courrielsEnvoyes = false;
+  if (!enregistree) {
+    // La commande existe par courriel mais n'apparaîtra pas au tableau de
+    // bord : la trace serveur doit le dire sans ambiguïté.
+    console.error(
+      `[commande] ${reference} acheminée par courriel uniquement : absente du tableau de bord et du suivi de chiffre d’affaires.`,
+    );
   }
 
 

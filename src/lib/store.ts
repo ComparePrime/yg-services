@@ -136,8 +136,28 @@ async function getPilote(): Promise<Pilote> {
       },
     };
     return pilote;
-  } catch {
-    // Pilote de secours : des fichiers sur le disque local.
+  } catch (error) {
+    /**
+     * En production sur Netlify, il n'y a PAS de repli.
+     *
+     * Le système de fichiers d'une fonction Netlify est éphémère : une
+     * commande écrite sur disque y serait perdue à la fin de l'invocation,
+     * sans aucune erreur visible. Retomber silencieusement sur des fichiers
+     * serait donc le pire des deux mondes — l'apparence d'un enregistrement
+     * et la réalité d'une perte.
+     *
+     * On préfère échouer bruyamment : la route de commande refuse alors la
+     * commande et le client le voit, au lieu de recevoir une confirmation
+     * pour une commande qui n'existe pas.
+     */
+    if (process.env.NETLIFY) {
+      console.error('[store] Netlify Blobs inaccessible, aucun repli possible', error);
+      throw new Error(
+        'Le stockage des commandes est indisponible. Netlify Blobs doit être accessible pour ce site.',
+      );
+    }
+
+    // Hors Netlify (développement, tests) : repli sur des fichiers locaux.
     await fs.mkdir(DOSSIER_LOCAL, { recursive: true });
 
     const chemin = (cle: string) =>
