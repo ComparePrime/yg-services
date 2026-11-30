@@ -55,16 +55,12 @@ export default function MentionsLegalesPage() {
                 <br />
               </>
             ) : null}
-            Exploitant :{' '}
-            <LegalValue value={siteConfig.legal.operator} label="exploitant" />
             <br />
-            {siteConfig.legal.responsiblePublication ? (
               <>
-                Responsable de la publication : {siteConfig.legal.responsiblePublication}
                 <br />
               </>
             ) : null}
-            Adresse : <LegalValue value={siteConfig.legal.address} label="adresse postale" />
+            Adresse : Vaud, Suisse />
             <br />
             E-mail : <LegalValue value={siteConfig.contact.email} label="adresse e-mail" />
           </p>
