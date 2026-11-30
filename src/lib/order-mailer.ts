@@ -194,6 +194,14 @@ export async function deliverOrder(
 
   if (!mailer || !inbox) {
     console.info('[commande] Nouvelle commande :\n' + interne.join('\n'));
+
+    // En production, une messagerie non configurée est une panne. La route
+    // de commande traite cet échec comme tel : la commande reste
+    // enregistrée dans le stockage, et le courriel manquant est signalé.
+    if (process.env.NETLIFY) {
+      throw new Error('SMTP_HOST n’est pas configuré : la commande ne peut pas être acheminée.');
+    }
+
     return { mode: 'log', reference };
   }
 

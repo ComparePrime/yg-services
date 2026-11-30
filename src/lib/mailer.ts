@@ -69,6 +69,24 @@ export async function deliverContactRequest(payload: ContactPayload): Promise<De
         lines.join('\n') +
         (payload.attachment ? `\n[pièce jointe : ${payload.attachment.filename}]` : ''),
     );
+
+    /**
+     * En production, une messagerie non configurée est une panne, pas un
+     * mode de fonctionnement.
+     *
+     * Journaliser en silence revient à afficher « message bien reçu » à un
+     * visiteur dont la demande n'ira nulle part : le pire des deux mondes,
+     * puisque personne ne s'en aperçoit. On lève donc une erreur, que la
+     * route transforme en message invitant à écrire directement par
+     * e-mail. Hors production, la journalisation reste le comportement
+     * voulu pour que le formulaire soit testable sans SMTP.
+     */
+    if (process.env.NETLIFY) {
+      throw new Error(
+        'SMTP_HOST n’est pas configuré : la demande ne peut pas être acheminée.',
+      );
+    }
+
     return 'log';
   }
 
