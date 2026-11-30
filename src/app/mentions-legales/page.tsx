@@ -34,6 +34,7 @@ export default function MentionsLegalesPage() {
           <p>
             Nom commercial : {siteConfig.brand}
             <br />
+      
             {siteConfig.legal.registeredInCommercialRegister ? (
               <>
                 Raison sociale :{' '}
@@ -49,19 +50,19 @@ export default function MentionsLegalesPage() {
                 <br />
               </>
             )}
+      
             {siteConfig.legal.vatNumber ? (
               <>
                 Numéro de TVA : {siteConfig.legal.vatNumber}
                 <br />
               </>
             ) : null}
+      
             <br />
-              <>
-                <br />
-              </>
-            ) : null}
-            Adresse : Vaud, Suisse />
+      
+            Adresse : Vaud, Suisse
             <br />
+      
             E-mail : <LegalValue value={siteConfig.contact.email} label="adresse e-mail" />
           </p>
           <p>
