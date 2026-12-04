@@ -81,53 +81,77 @@ C'est précisément la population pour laquelle le **subside cantonal de réduct
 
 Un projet de ce type met généralement plusieurs mois, voire plus d'une année, à franchir les deux chambres. **Rien ne change sur votre décompte de primes dans l'immédiat.**
 
-## Quelle franchise choisir : le calcul, pas l'intuition
+## Comprendre sa franchise avant de la choisir
 
-La plupart des gens choisissent leur franchise au feeling. Or il existe un seuil précis, et il se calcule.
+La question qu'on se pose est « quelle franchise prendre ». La bonne question est d'abord « qu'est-ce que je paie, et dans quel ordre ». Une fois cela compris, le choix devient presque évident — et il n'a plus besoin d'être calculé au franc près.
 
-### Ce que vous payez vraiment
+### Ce que vous payez, dans l'ordre
 
-Votre participation aux coûts se compose de trois éléments, dans cet ordre :
+Trois étages, qui se déclenchent l'un après l'autre :
 
-1. **La franchise** : les premiers frais de l'année, intégralement à votre charge.
-2. **La quote-part** : 10 % de ce qui dépasse la franchise.
-3. **Le plafond de quote-part** : CHF 700 par année pour un adulte, CHF 350 pour un enfant. Au-delà, vous ne payez plus de quote-part.
+1. **La franchise.** Les premiers frais de l'année, intégralement pour vous.
+2. **La quote-part.** Ensuite, 10 % de ce qui dépasse la franchise.
+3. **Le plafond.** La quote-part s'arrête à CHF 700 par année pour un adulte, CHF 350 pour un enfant. Au-delà, vous ne payez plus rien.
 
-Votre exposition maximale annuelle est donc **franchise + 700**. Avec la franchise minimale : CHF 1'000. Avec CHF 2'500 : CHF 3'200. L'écart de risque entre les deux extrêmes est de **CHF 2'200**, pas de CHF 2'200 + quote-part.
+Ce troisième étage est la bonne nouvelle que beaucoup ignorent : **votre risque est borné.** Au pire, dans une année catastrophique, vous payez votre franchise plus CHF 700. Soit environ CHF 1'000 avec la franchise minimale, et environ CHF 3'200 avec une franchise à CHF 2'500.
 
-### Le seuil de bascule
+L'écart de risque entre les deux extrêmes est donc d'**environ CHF 2'200**. Pas davantage. C'est la première chose à savoir, parce que beaucoup surestiment ce qu'une franchise élevée peut leur coûter.
 
-Appelons **S** l'économie annuelle de prime entre la franchise minimale et la franchise élevée que vous envisagez. Le seuil de frais annuels en dessous duquel la franchise élevée reste gagnante est :
+### L'asymétrie qui fait tout
 
-> **Seuil = (S + 270) ÷ 0,9**
+Voici le point que peu de gens voient, et c'est lui qui explique le reste.
 
-Un exemple avec des chiffres ronds. Vous hésitez entre CHF 300 et CHF 2'500, et la franchise à CHF 2'500 vous fait économiser **CHF 1'400 de primes** sur l'année :
+Avec une **franchise élevée**, si vos frais restent en dessous, vous payez tout — mais vous ne payez **aucune quote-part**, puisque vous n'atteignez jamais le seuil où elle commence.
 
-- Seuil = (1'400 + 270) ÷ 0,9 = **environ CHF 1'855**
-- Tant que vos frais médicaux annuels restent **sous CHF 1'855**, la franchise à CHF 2'500 vous coûte moins cher au total.
-- Au-dessus, c'est la franchise minimale qui l'emporte.
+Avec la **franchise minimale**, vous êtes couvert très vite, mais vous payez 10 % de tout le reste de l'année.
 
-Le chiffre qui compte est donc **S**, l'économie de prime réelle — pas le montant de la franchise. Et S varie fortement selon l'assureur, le canton et l'âge : prenez vos propres chiffres, pas ceux d'un exemple.
+Autrement dit : la franchise élevée vous fait payer plus au début et rien ensuite ; la franchise minimale vous fait payer peu au début et un dixième ensuite. Le choix dépend entièrement de l'endroit où vos frais annuels atterrissent.
 
-### Les facteurs qui déplacent le seuil
+### La règle à retenir
 
-**Les accidents sont-ils couverts par votre employeur ?** Si vous êtes salarié à partir de huit heures par semaine, vous êtes assuré contre les accidents par la LAA, via votre employeur. Vous pouvez alors suspendre la couverture accidents de votre assurance de base, ce qui réduit votre prime. C'est une économie souvent oubliée, et elle s'additionne à celle de la franchise.
+Elle tient en une phrase :
 
-**Avez-vous des frais réguliers et prévisibles ?** Traitement chronique, médicament au long cours, suivi régulier, soins dentaires programmés : si vous savez que vous atteindrez la franchise chaque année, la franchise minimale est mécaniquement la bonne. Le calcul ci-dessus le dit tout seul.
+> **La bascule se situe un peu au-dessus de ce que vous économisez en primes sur l'année, plus le montant de la franchise minimale.**
 
-**Pouvez-vous absorber la facture ?** C'est le point que le calcul ne voit pas. Une franchise à CHF 2'500 peut être le meilleur choix sur l'année et rester intenable si une facture de CHF 2'000 tombe en février. L'espérance mathématique et la trésorerie sont deux questions différentes.
+En dessous de ce niveau de frais, la franchise élevée reste gagnante. Au-dessus, c'est la franchise minimale.
 
-**Avez-vous des enfants ?** Pour un enfant, la franchise peut être de zéro, et le plafond de quote-part est de CHF 350. Les primes enfants sont par ailleurs réduites, et plusieurs cantons prévoient des allègements. La logique du calcul reste la même, avec d'autres montants.
+En ordres de grandeur, pour un adulte hésitant entre CHF 300 et CHF 2'500 :
 
-**Une grossesse est-elle envisagée ?** Le conseil classique était de descendre à la franchise minimale avant une grossesse. **Dès 2027, ce conseil perd une partie de sa force** : la participation aux coûts disparaît dès le premier jour de grossesse, et plus seulement à la 13e semaine. Les détails sont dans notre article sur [la fin de la franchise pour les femmes enceintes](/blog/grossesse-franchise-quote-part-2027).
+| Si la franchise élevée vous économise… | …la bascule se situe vers |
+|---|---|
+| environ CHF 600 de primes par an | environ CHF 950 de frais annuels |
+| environ CHF 900 | environ CHF 1'300 |
+| environ CHF 1'200 | environ CHF 1'650 |
+| environ CHF 1'500 | environ CHF 1'950 |
+| environ CHF 1'800 | environ CHF 2'300 |
 
-### Quand on peut changer
+Ces montants sont des **ordres de grandeur**, volontairement. L'économie de prime réelle dépend de votre assureur, de votre canton, de votre âge et du rabais qu'il accorde sur les franchises élevées — rabais lui-même encadré par la loi. Deux personnes du même âge dans deux cantons voisins n'ont pas le même tableau.
 
-Un changement de franchise prend effet au 1er janvier, et les délais à respecter sont fixés par votre assureur et par la loi. Une **augmentation** de franchise et une **diminution** ne suivent pas forcément les mêmes règles : vérifiez les délais applicables à votre contrat avant de compter sur un changement.
+Ce qu'il faut en retenir n'est donc pas un chiffre, mais une direction : **si vos frais annuels sont nettement en dessous de votre économie de prime, la franchise élevée gagne ; nettement au-dessus, la franchise minimale gagne ; et entre les deux, l'écart est faible et d'autres critères comptent davantage.**
+
+### Les critères qui comptent quand le calcul ne tranche pas
+
+C'est là que le choix se fait vraiment.
+
+**Vos accidents sont-ils déjà couverts ?** Si vous êtes salarié à partir de huit heures par semaine, vous êtes assuré contre les accidents par la LAA, via votre employeur. Vous pouvez alors suspendre la couverture accidents de votre assurance de base et réduire votre prime. Cette économie s'ajoute à celle de la franchise, et beaucoup de gens la laissent sur la table pendant des années.
+
+**Vos frais sont-ils prévisibles ?** Traitement au long cours, médicament régulier, suivi médical, soins dentaires programmés : si vous savez que vous atteindrez votre franchise chaque année, la question est tranchée avant même de calculer. La franchise minimale est faite pour cela.
+
+**Pouvez-vous absorber la facture ?** C'est le critère que le calcul ne voit pas, et c'est souvent le plus important. Une franchise à CHF 2'500 peut être le meilleur choix sur l'année et rester intenable si une facture de CHF 2'000 tombe en février. Une moyenne annuelle ne paie pas une facture au mois de février.
+
+**Avez-vous des enfants ?** Pour un enfant, la franchise peut être de zéro et le plafond de quote-part est de CHF 350. Les primes enfants sont réduites, et plusieurs cantons prévoient des allègements supplémentaires. La logique reste la même, avec d'autres montants.
+
+**Une grossesse est-elle envisagée ?** Le conseil classique était de descendre à la franchise minimale. **Dès 2027, cet argument perd une grande partie de sa force** : la participation aux coûts disparaît dès le premier jour de grossesse, et non plus à partir de la 13e semaine. Voir notre article sur [la fin de la franchise pour les femmes enceintes](/blog/grossesse-franchise-quote-part-2027).
+
+### Quand le changement est possible
+
+Un changement de franchise prend effet au 1er janvier, et les délais sont fixés par la loi et par votre assureur. Une **augmentation** et une **diminution** ne suivent pas forcément les mêmes règles : vérifiez ce qui s'applique à votre contrat avant de compter sur un changement.
 
 ### Et la réforme à 400 francs dans tout ça ?
 
-Elle ne change pas la méthode, seulement un chiffre. Si la franchise minimale passe à CHF 400, le seuil de bascule se déplace légèrement en faveur des franchises élevées, puisque le plancher monte. Mais une réforme encore en débat au Parlement, sans date d'entrée en vigueur, n'est pas une raison de décider dans l'urgence : votre propre niveau de frais reste le facteur déterminant.
+Elle ne change pas le raisonnement, seulement un chiffre. Si la franchise minimale passe à CHF 400, la bascule remonte d'environ cent francs, à économie de prime inchangée — et l'économie de prime devrait elle aussi bouger un peu, puisque les primes baisseraient légèrement. Autrement dit : un déplacement modeste, dans le sens des franchises élevées.
+
+Une réforme encore en débat au Parlement, sans date d'entrée en vigueur, n'est donc pas une raison de décider dans l'urgence. Votre propre niveau de frais reste, de loin, le facteur déterminant.
 
 ## Où vérifier l'information
 
