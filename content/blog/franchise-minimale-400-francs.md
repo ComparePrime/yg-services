@@ -81,11 +81,53 @@ C'est précisément la population pour laquelle le **subside cantonal de réduct
 
 Un projet de ce type met généralement plusieurs mois, voire plus d'une année, à franchir les deux chambres. **Rien ne change sur votre décompte de primes dans l'immédiat.**
 
-## Faut-il changer de franchise maintenant ?
+## Quelle franchise choisir : le calcul, pas l'intuition
 
-Nous ne répondons pas à cette question, et personne ne devrait y répondre à votre place sur la base d'un article.
+La plupart des gens choisissent leur franchise au feeling. Or il existe un seuil précis, et il se calcule.
 
-Le choix d'une franchise dépend de votre état de santé, de vos frais prévisibles, de votre capacité à absorber une facture imprévue et de votre budget. C'est une décision personnelle qui relève de vous, le cas échéant avec un professionnel habilité. Ce que nous pouvons dire, c'est qu'une réforme encore en débat n'est pas une raison de décider dans l'urgence.
+### Ce que vous payez vraiment
+
+Votre participation aux coûts se compose de trois éléments, dans cet ordre :
+
+1. **La franchise** : les premiers frais de l'année, intégralement à votre charge.
+2. **La quote-part** : 10 % de ce qui dépasse la franchise.
+3. **Le plafond de quote-part** : CHF 700 par année pour un adulte, CHF 350 pour un enfant. Au-delà, vous ne payez plus de quote-part.
+
+Votre exposition maximale annuelle est donc **franchise + 700**. Avec la franchise minimale : CHF 1'000. Avec CHF 2'500 : CHF 3'200. L'écart de risque entre les deux extrêmes est de **CHF 2'200**, pas de CHF 2'200 + quote-part.
+
+### Le seuil de bascule
+
+Appelons **S** l'économie annuelle de prime entre la franchise minimale et la franchise élevée que vous envisagez. Le seuil de frais annuels en dessous duquel la franchise élevée reste gagnante est :
+
+> **Seuil = (S + 270) ÷ 0,9**
+
+Un exemple avec des chiffres ronds. Vous hésitez entre CHF 300 et CHF 2'500, et la franchise à CHF 2'500 vous fait économiser **CHF 1'400 de primes** sur l'année :
+
+- Seuil = (1'400 + 270) ÷ 0,9 = **environ CHF 1'855**
+- Tant que vos frais médicaux annuels restent **sous CHF 1'855**, la franchise à CHF 2'500 vous coûte moins cher au total.
+- Au-dessus, c'est la franchise minimale qui l'emporte.
+
+Le chiffre qui compte est donc **S**, l'économie de prime réelle — pas le montant de la franchise. Et S varie fortement selon l'assureur, le canton et l'âge : prenez vos propres chiffres, pas ceux d'un exemple.
+
+### Les facteurs qui déplacent le seuil
+
+**Les accidents sont-ils couverts par votre employeur ?** Si vous êtes salarié à partir de huit heures par semaine, vous êtes assuré contre les accidents par la LAA, via votre employeur. Vous pouvez alors suspendre la couverture accidents de votre assurance de base, ce qui réduit votre prime. C'est une économie souvent oubliée, et elle s'additionne à celle de la franchise.
+
+**Avez-vous des frais réguliers et prévisibles ?** Traitement chronique, médicament au long cours, suivi régulier, soins dentaires programmés : si vous savez que vous atteindrez la franchise chaque année, la franchise minimale est mécaniquement la bonne. Le calcul ci-dessus le dit tout seul.
+
+**Pouvez-vous absorber la facture ?** C'est le point que le calcul ne voit pas. Une franchise à CHF 2'500 peut être le meilleur choix sur l'année et rester intenable si une facture de CHF 2'000 tombe en février. L'espérance mathématique et la trésorerie sont deux questions différentes.
+
+**Avez-vous des enfants ?** Pour un enfant, la franchise peut être de zéro, et le plafond de quote-part est de CHF 350. Les primes enfants sont par ailleurs réduites, et plusieurs cantons prévoient des allègements. La logique du calcul reste la même, avec d'autres montants.
+
+**Une grossesse est-elle envisagée ?** Le conseil classique était de descendre à la franchise minimale avant une grossesse. **Dès 2027, ce conseil perd une partie de sa force** : la participation aux coûts disparaît dès le premier jour de grossesse, et plus seulement à la 13e semaine. Les détails sont dans notre article sur [la fin de la franchise pour les femmes enceintes](/blog/grossesse-franchise-quote-part-2027).
+
+### Quand on peut changer
+
+Un changement de franchise prend effet au 1er janvier, et les délais à respecter sont fixés par votre assureur et par la loi. Une **augmentation** de franchise et une **diminution** ne suivent pas forcément les mêmes règles : vérifiez les délais applicables à votre contrat avant de compter sur un changement.
+
+### Et la réforme à 400 francs dans tout ça ?
+
+Elle ne change pas la méthode, seulement un chiffre. Si la franchise minimale passe à CHF 400, le seuil de bascule se déplace légèrement en faveur des franchises élevées, puisque le plancher monte. Mais une réforme encore en débat au Parlement, sans date d'entrée en vigueur, n'est pas une raison de décider dans l'urgence : votre propre niveau de frais reste le facteur déterminant.
 
 ## Où vérifier l'information
 

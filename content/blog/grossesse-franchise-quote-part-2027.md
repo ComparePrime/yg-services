@@ -50,6 +50,12 @@ Pour une personne avec la **franchise minimale**, l'effet est plus modeste en mo
 
 Et pour toutes : la disparition d'une facture qu'il fallait comprendre, vérifier et parfois contester, à un moment où l'on a autre chose à faire.
 
+## Un conseil classique qui perd de sa force
+
+Jusqu'ici, on recommandait souvent de descendre à la franchise minimale avant d'envisager une grossesse, précisément à cause de la limite de la 13e semaine : le premier trimestre restait à la charge de l'assurée.
+
+Dès 2027, cet argument tombe en grande partie. Le choix d'une franchise redevient une question de frais médicaux prévisibles en général, et non de calendrier de grossesse. Le calcul, avec son seuil de bascule, est détaillé dans notre article sur [la franchise minimale et la hausse proposée à 400 francs](/blog/franchise-minimale-400-francs).
+
 ## Les limites à connaître
 
 Trois choses que ce changement ne fait pas, et qu'il vaut mieux savoir avant d'être surpris :
