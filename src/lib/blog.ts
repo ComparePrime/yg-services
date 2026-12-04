@@ -18,6 +18,8 @@ export const blogCategories = [
   'SEO',
   'Assurances',
   'Logement',
+  'Impôts',
+  'Subsides',
   'Administratif',
   'Économies',
 ] as const;
