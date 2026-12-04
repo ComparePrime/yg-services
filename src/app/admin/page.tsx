@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { getCategorie, getOption } from '@/config/catalogue';
 import { getModalite, getZone, deplacement } from '@/config/intervention';
 import { formatChf, mentionTva, tva } from '@/config/tva';
+import { siteConfig } from '@/config/site';
 import { paiementActif, webhookConfigure } from '@/lib/stripe';
 import {
   chiffreAffaires,
@@ -144,6 +145,18 @@ export default async function AdminPage() {
           <ul className="flex flex-wrap gap-2 text-xs">
             {[
               [`Stockage : ${pilote === 'netlify-blobs' ? 'Netlify Blobs' : 'fichiers locaux'}`, pilote === 'netlify-blobs'],
+              [
+                `Messagerie : ${process.env.SMTP_HOST ? 'configurée' : 'NON configurée'}`,
+                Boolean(process.env.SMTP_HOST),
+              ],
+              [
+                `Mot de passe SMTP : ${process.env.SMTP_PASSWORD ? 'présent' : 'ABSENT'}`,
+                Boolean(process.env.SMTP_PASSWORD),
+              ],
+              [
+                `Destinataire : ${process.env.CONTACT_INBOX || siteConfig.contact.email}`,
+                Boolean(process.env.CONTACT_INBOX || siteConfig.contact.email),
+              ],
               [`Paiement par carte : ${paiementActif() ? 'actif' : 'inactif'}`, paiementActif()],
               [`Webhook Stripe : ${webhookConfigure() ? 'configuré' : 'non configuré'}`, webhookConfigure()],
               [`TVA : ${tva.assujetti ? 'assujetti' : 'non assujetti'}`, true],
