@@ -106,11 +106,18 @@ for page in / /assistance-administrative /contact /blog /a-propos /confidentiali
   n=$(curl -s "$BASE$page" | grep -ciE 'guiot|yoann|Guisan')
   verifier "aucune identité sur $page" 0 "$n"
 done
+# L'art. 3 al. 1 let. s LCD exige, pour un site qui vend en ligne,
+# l'identité du fournisseur et une adresse de contact. Ce contrôle vérifie
+# qu'elles figurent sur la page des mentions légales — et nulle part
+# ailleurs, ce que contrôlent les lignes précédentes.
 n=$(curl -s "$BASE/mentions-legales" | grep -ciE 'guiot')
 if [ "$n" -ge 1 ]; then
-  printf '  ok    %-58s %s\n' "identité présente sur /mentions-legales" "$n"
+  printf '  ok    %-58s %s\n' "identité de l'exploitant sur /mentions-legales" "$n"
 else
-  printf '  ECHEC %-58s manquante\n' "identité présente sur /mentions-legales"
+  printf '  ECHEC %-58s absente\n' "identité de l'exploitant sur /mentions-legales"
+  printf '        Le site vend des prestations en ligne : l art. 3 al. 1 let. s LCD\n'
+  printf '        demande l identite du fournisseur et une adresse de contact.\n'
+  printf '        Voir docs/07-mentions-legales-a-valider.md\n'
   ECHECS=$((ECHECS + 1))
 fi
 

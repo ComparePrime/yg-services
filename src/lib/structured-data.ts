@@ -170,12 +170,15 @@ export function articleSchema({
   description,
   slug,
   date,
+  updated,
   image,
 }: {
   title: string;
   description: string;
   slug: string;
   date: string;
+  /** Date de dernière mise à jour. À défaut, la date de publication. */
+  updated?: string;
   image?: string;
 }) {
   return {
@@ -184,7 +187,7 @@ export function articleSchema({
     headline: title,
     description,
     datePublished: date,
-    dateModified: date,
+    dateModified: updated ?? date,
     inLanguage: siteConfig.lang,
     // L'organisation est l'auteur : aucune personne n'est déclarée.
     author: { '@id': ORGANISATION_ID },

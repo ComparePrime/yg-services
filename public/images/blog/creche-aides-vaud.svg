@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750"
+     role="img" aria-labelledby="titre-creche">
+  <title id="titre-creche">Grille tarifaire et justificatifs de revenus posés sur une table</title>
+
+  <rect width="1200" height="750" fill="#faf8f5"/>
+
+  <!-- Bandeau d'accent discret -->
+  <rect x="0" y="0" width="1200" height="10" fill="#3f74a5"/>
+
+  <!-- Feuille principale : une grille tarifaire -->
+  <g transform="translate(150 120)">
+    <rect x="12" y="12" width="560" height="500" rx="10" fill="#d6dae1" opacity="0.45"/>
+    <rect width="560" height="500" rx="10" fill="#ffffff" stroke="#d6dae1" stroke-width="2"/>
+
+    <!-- Titre de la feuille -->
+    <rect x="44" y="52" width="250" height="16" rx="8" fill="#1e242e"/>
+    <rect x="44" y="84" width="170" height="11" rx="5.5" fill="#8592a3"/>
+
+    <!-- En-tête de tableau -->
+    <rect x="44" y="134" width="472" height="2" fill="#424c5b"/>
+    <rect x="44" y="150" width="150" height="10" rx="5" fill="#5f6b7d"/>
+    <rect x="300" y="150" width="90" height="10" rx="5" fill="#5f6b7d"/>
+    <rect x="430" y="150" width="86" height="10" rx="5" fill="#5f6b7d"/>
+    <rect x="44" y="178" width="472" height="1" fill="#d6dae1"/>
+
+    <!-- Lignes de barème : une tranche mise en évidence -->
+    <g>
+      <rect x="44" y="196" width="190" height="10" rx="5" fill="#b1b9c5"/>
+      <rect x="300" y="196" width="60" height="10" rx="5" fill="#b1b9c5"/>
+      <rect x="430" y="196" width="70" height="10" rx="5" fill="#b1b9c5"/>
+      <rect x="44" y="222" width="472" height="1" fill="#eceef1"/>
+
+      <rect x="36" y="236" width="488" height="36" rx="6" fill="#e3edf6"/>
+      <rect x="44" y="248" width="210" height="11" rx="5.5" fill="#33608b"/>
+      <rect x="300" y="248" width="66" height="11" rx="5.5" fill="#3f74a5"/>
+      <rect x="430" y="248" width="76" height="11" rx="5.5" fill="#3f74a5"/>
+
+      <rect x="44" y="296" width="170" height="10" rx="5" fill="#b1b9c5"/>
+      <rect x="300" y="296" width="54" height="10" rx="5" fill="#b1b9c5"/>
+      <rect x="430" y="296" width="64" height="10" rx="5" fill="#b1b9c5"/>
+      <rect x="44" y="322" width="472" height="1" fill="#eceef1"/>
+
+      <rect x="44" y="340" width="205" height="10" rx="5" fill="#c9cfd8"/>
+      <rect x="300" y="340" width="58" height="10" rx="5" fill="#c9cfd8"/>
+      <rect x="430" y="340" width="68" height="10" rx="5" fill="#c9cfd8"/>
+      <rect x="44" y="366" width="472" height="1" fill="#eceef1"/>
+
+      <rect x="44" y="384" width="150" height="10" rx="5" fill="#d6dae1"/>
+      <rect x="300" y="384" width="50" height="10" rx="5" fill="#d6dae1"/>
+      <rect x="430" y="384" width="60" height="10" rx="5" fill="#d6dae1"/>
+    </g>
+
+    <!-- Pied de feuille -->
+    <rect x="44" y="436" width="300" height="9" rx="4.5" fill="#d6dae1"/>
+    <rect x="44" y="456" width="240" height="9" rx="4.5" fill="#e4e7ec"/>
+  </g>
+
+  <!-- Justificatifs empilés en arrière-plan -->
+  <g transform="translate(700 150)">
+    <g transform="rotate(5 170 220)">
+      <rect x="10" y="10" width="330" height="430" rx="9" fill="#d6dae1" opacity="0.4"/>
+      <rect width="330" height="430" rx="9" fill="#ffffff" stroke="#d6dae1" stroke-width="2"/>
+      <rect x="34" y="44" width="150" height="13" rx="6.5" fill="#424c5b"/>
+      <rect x="34" y="74" width="100" height="9" rx="4.5" fill="#b1b9c5"/>
+      <g fill="#d6dae1">
+        <rect x="34" y="124" width="262" height="9" rx="4.5"/>
+        <rect x="34" y="150" width="230" height="9" rx="4.5"/>
+        <rect x="34" y="176" width="248" height="9" rx="4.5"/>
+        <rect x="34" y="202" width="190" height="9" rx="4.5"/>
+      </g>
+      <rect x="34" y="246" width="262" height="1" fill="#eceef1"/>
+      <g fill="#e4e7ec">
+        <rect x="34" y="266" width="240" height="9" rx="4.5"/>
+        <rect x="34" y="292" width="210" height="9" rx="4.5"/>
+        <rect x="34" y="318" width="252" height="9" rx="4.5"/>
+      </g>
+      <rect x="34" y="366" width="120" height="11" rx="5.5" fill="#3f74a5"/>
+    </g>
+  </g>
+
+  <!-- Trois pastilles : les trois dispositifs distincts -->
+  <g transform="translate(150 648)">
+    <circle cx="10" cy="10" r="10" fill="#3f74a5"/>
+    <rect x="32" y="4" width="130" height="11" rx="5.5" fill="#5f6b7d"/>
+    <circle cx="210" cy="10" r="10" fill="#6fa1c8"/>
+    <rect x="232" y="4" width="150" height="11" rx="5.5" fill="#5f6b7d"/>
+    <circle cx="430" cy="10" r="10" fill="#9dc0dc"/>
+    <rect x="452" y="4" width="120" height="11" rx="5.5" fill="#5f6b7d"/>
+  </g>
+</svg>

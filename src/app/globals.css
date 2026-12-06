@@ -171,8 +171,22 @@
     padding-left: 1rem;
     font-style: italic;
   }
+  /* Conteneur défilable : garde le débordement dans le tableau plutôt que
+     de le propager à toute la page sur un petit écran. */
+  .prose-yg .prose-table {
+    overflow-x: auto;
+    margin-block: 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prose-yg .prose-table:focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 3px;
+  }
   .prose-yg table {
     width: 100%;
+    /* En dessous de cette largeur les cellules deviennent illisibles :
+       mieux vaut défiler que compresser. */
+    min-width: 32rem;
     border-collapse: collapse;
     font-size: 0.95rem;
   }

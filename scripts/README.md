@@ -31,6 +31,19 @@ jamais présentée comme payée.
 node scripts/test-commande.mjs
 ```
 
+## `test-blog.mjs` — articles du blog
+
+Ouvre chaque article à 390 et 1280 px et contrôle : absence de défilement
+horizontal de la page, enveloppe défilable autour de chaque tableau,
+présence de l'image de couverture, et 0 violation axe-core.
+
+```bash
+node scripts/test-blog.mjs
+```
+
+Un tableau à plusieurs colonnes fait déborder la page sur un téléphone s'il
+n'est pas enveloppé : c'est précisément ce que ce script attrape.
+
 ## `test-securite.sh` — contrôles serveur
 
 Authentification du tableau de bord, validation serveur des commandes,
@@ -62,6 +75,6 @@ limite elle-même et signale les contrôles qu'elle a empêchés.
 | Variable | Rôle |
 |---|---|
 | `BASE_URL` | Adresse du site à tester (défaut `http://127.0.0.1:3000`) |
-| `SCREENSHOT_DIR` | Où déposer la capture du récapitulatif de commande |
+| `SCREENSHOT_DIR` | Où déposer les captures (récapitulatif de commande, article mobile) |
 | `ORDER_RATE_LIMIT` | Relève la limite de commandes par IP, pour les tests |
 | `ORDERS_DIR` | Dossier du pilote de stockage de secours (défaut `.data/commandes`) |

@@ -9,7 +9,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { getAllPosts, getPost, formatDate } from '@/lib/blog';
 import { siteConfig } from '@/config/site';
 import { buildMetadata } from '@/lib/seo';
-import { articleSchema, breadcrumbSchema } from '@/lib/structured-data';
+import { articleSchema, breadcrumbSchema, faqSchema } from '@/lib/structured-data';
+import { Faq } from '@/components/Faq';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -78,14 +79,52 @@ export default async function ArticlePage({ params }: Params) {
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden="true">•</span>
               <span>{post.readingTime} min de lecture</span>
+              {post.updated && post.updated !== post.date ? (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span>
+                    Mis à jour le <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                  </span>
+                </>
+              ) : null}
             </div>
           </Container>
         </header>
+
+        {post.image ? (
+          <Container size="narrow">
+            {/* Image de couverture. Les dimensions sont déclarées pour
+                réserver la place et éviter tout décalage au chargement.
+                Une image purement décorative reçoit un alt vide. */}
+            <img
+              src={post.image}
+              alt={post.imageAlt ?? ''}
+              width={1200}
+              height={750}
+              className="mt-10 w-full rounded-2xl ring-1 ring-ink-200 sm:mt-12"
+              style={{ aspectRatio: '1200 / 750' }}
+            />
+          </Container>
+        ) : null}
 
         <div className="py-14 sm:py-20">
           <Container size="narrow">
             {/* Contenu généré depuis nos propres fichiers Markdown, jamais depuis une saisie visiteur. */}
             <div className="prose-yg text-[17px]" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+            {post.faq && post.faq.length > 0 ? (
+              <section aria-labelledby="faq-article" className="mt-14">
+                <h2
+                  id="faq-article"
+                  className="font-display text-2xl text-ink-900 sm:text-3xl"
+                >
+                  Questions fréquentes
+                </h2>
+                <div className="mt-8">
+                  <Faq items={post.faq} />
+                </div>
+              </section>
+            ) : null}
 
             <aside className="mt-14 rounded-2xl bg-sand p-7 ring-1 ring-ink-200">
               <p className="font-display text-xl text-ink-900">{siteConfig.brand}</p>
@@ -124,6 +163,7 @@ export default async function ArticlePage({ params }: Params) {
             description: post.description,
             slug: post.slug,
             date: post.date,
+            updated: post.updated,
             image: post.image,
           }),
           breadcrumbSchema([
@@ -131,6 +171,7 @@ export default async function ArticlePage({ params }: Params) {
             { name: 'Conseils', path: '/blog' },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
+          ...(post.faq && post.faq.length > 0 ? [faqSchema(post.faq)] : []),
         ]}
       />
     </>

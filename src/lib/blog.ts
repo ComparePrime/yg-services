@@ -39,6 +39,18 @@ export type PostMeta = {
   imageAlt?: string;
   readingTime: number;
   draft: boolean;
+  /**
+   * Date de dernière mise à jour, facultative. Utile pour les articles
+   * d'information administrative, dont les règles changent : le lecteur
+   * voit à quand remonte la dernière vérification, et `dateModified`
+   * figure dans les données structurées.
+   */
+  updated?: string;
+  /**
+   * Questions fréquentes propres à l'article, facultatives. Affichées en
+   * accordéon et reprises en données structurées FAQPage.
+   */
+  faq?: { question: string; answer: string }[];
 };
 
 export type Post = PostMeta & { html: string };
@@ -67,6 +79,15 @@ function parse(file: string) {
     imageAlt: data.imageAlt as string | undefined,
     readingTime: Math.max(1, Math.round(words / 200)),
     draft: Boolean(data.draft),
+    ...(data.updated ? { updated: String(data.updated) } : {}),
+    // Les entrées incomplètes sont écartées plutôt que rendues à moitié.
+    ...(Array.isArray(data.faq)
+      ? {
+          faq: (data.faq as { question?: unknown; answer?: unknown }[])
+            .filter((item) => typeof item?.question === 'string' && typeof item?.answer === 'string')
+            .map((item) => ({ question: String(item.question), answer: String(item.answer) })),
+        }
+      : {}),
   };
 
   return { meta, content };
@@ -88,7 +109,21 @@ export async function getPost(slug: string): Promise<Post | null> {
 
   const processed = await remark().use(remarkGfm).use(remarkHtml, { sanitize: false }).process(content);
 
-  return { ...meta, html: String(processed) };
+  /**
+   * Les tableaux sont enveloppés dans un conteneur défilable.
+   *
+   * Un tableau à quatre colonnes déborde de l'écran sur un téléphone et
+   * provoque un défilement horizontal de toute la page, ce qui rend
+   * l'article pénible à lire. L'enveloppe cantonne le défilement au
+   * tableau lui-même. Le `tabindex` et le rôle permettent d'y accéder au
+   * clavier, puisqu'une zone défilante doit pouvoir recevoir le focus.
+   */
+  const html = String(processed).replace(
+    /<table>/g,
+    '<div class="prose-table" role="region" aria-label="Tableau, défilement horizontal possible" tabindex="0"><table>',
+  ).replace(/<\/table>/g, '</table></div>');
+
+  return { ...meta, html };
 }
 
 export function formatDate(iso: string) {
