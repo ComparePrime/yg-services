@@ -75,29 +75,44 @@ export async function creerSessionPaiement({
   const stripe = getStripe();
   if (!stripe) return null;
 
-  const session = await stripe.checkout.sessions.create({
-    mode: 'payment',
-    locale: 'fr',
-    client_reference_id: reference,
-    ...(email ? { customer_email: email } : {}),
-    line_items: total.lignes.map((ligne) => ({
-      quantity: 1,
-      price_data: {
-        currency: 'chf',
-        unit_amount: enCentimes(ligne.montant),
-        product_data: { name: ligne.label },
+  const session = await stripe.checkout.sessions.create(
+    {
+      mode: 'payment',
+      locale: 'fr',
+      client_reference_id: reference,
+      ...(email ? { customer_email: email } : {}),
+      line_items: total.lignes.map((ligne) => ({
+        quantity: 1,
+        price_data: {
+          currency: 'chf',
+          unit_amount: enCentimes(ligne.montant),
+          product_data: { name: ligne.label },
+        },
+      })),
+      payment_intent_data: {
+        description: `${reference} — ${prestation.titre}`,
+        metadata: { reference, prestation: prestation.slug },
       },
-    })),
-    payment_intent_data: {
-      description: `${reference} — ${prestation.titre}`,
       metadata: { reference, prestation: prestation.slug },
+      success_url: `${origin}/commande/confirmation?ref=${encodeURIComponent(
+        reference,
+      )}&session={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/assistance-administrative/${prestation.categorie}/${prestation.slug}?paiement=annule`,
     },
-    metadata: { reference, prestation: prestation.slug },
-    success_url: `${origin}/commande/confirmation?ref=${encodeURIComponent(
-      reference,
-    )}&session={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/assistance-administrative/${prestation.categorie}/${prestation.slug}?paiement=annule`,
-  });
+    {
+      /**
+       * Clé d'idempotence : une requête rejouée — réseau coupé, client qui
+       * valide deux fois, nouvelle tentative du runtime — renvoie la
+       * session déjà créée au lieu d'en ouvrir une seconde. Sans elle, un
+       * même dossier peut produire deux sessions de paiement, donc deux
+       * encaissements possibles pour une seule commande.
+       *
+       * La référence de commande est unique et stable : c'est la bonne
+       * clé.
+       */
+      idempotencyKey: `commande-${reference}`,
+    },
+  );
 
   return session.url ? { id: session.id, url: session.url } : null;
 }

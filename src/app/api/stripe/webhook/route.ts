@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { lireEvenementWebhook, webhookConfigure } from '@/lib/stripe';
 import { notifierPaiement } from '@/lib/order-mailer';
-import { lireCommande, majCommande } from '@/lib/store';
+import { lireCommande, majCommande, marquerUneFois } from '@/lib/store';
 import { verifierSeuilTva } from '@/lib/alerte-tva';
 
 export const runtime = 'nodejs';
@@ -29,6 +29,28 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('[stripe] Signature refusée', error);
     return NextResponse.json({ ok: false, error: 'Signature invalide.' }, { status: 400 });
+  }
+
+  /**
+   * Déduplication : Stripe réessaie un webhook tant qu'il n'a pas reçu de
+   * 2xx, et peut livrer deux fois le même événement. Sans ce marqueur, une
+   * seconde livraison renverrait un courriel de paiement pour une commande
+   * déjà traitée. La mise à jour de la commande, elle, est naturellement
+   * idempotente ; c'est la notification qui ne l'est pas.
+   *
+   * En cas d'échec du marquage, on continue : mieux vaut un courriel en
+   * double qu'un paiement non enregistré.
+   */
+  let premiereLivraison = true;
+  try {
+    premiereLivraison = await marquerUneFois('stripe-event', evenement.id);
+  } catch (error) {
+    console.error('[stripe] Marqueur d’événement indisponible', error);
+  }
+
+  if (!premiereLivraison) {
+    console.info(`[stripe] Événement ${evenement.id} déjà traité, ignoré.`);
+    return NextResponse.json({ received: true, duplicate: true });
   }
 
   if (evenement.type === 'checkout.session.completed') {

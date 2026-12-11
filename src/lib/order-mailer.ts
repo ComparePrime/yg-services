@@ -63,7 +63,14 @@ function lignesInternes(payload: OrderPayload, reference: string): string[] {
   const lignes: string[] = [
     `Référence : ${reference}`,
     `Prestation : ${prestation.titre}`,
-    `Mode : ${modeCommande(prestation) === 'ferme' ? 'prix ferme' : 'montant à confirmer après examen'}`,
+    `Mode : ${
+      {
+        ferme: 'prix ferme',
+        'apres-examen': 'montant à confirmer après examen',
+        recurrent: 'abonnement mensuel, à facturer chaque mois',
+        devis: 'sur devis',
+      }[modeCommande(prestation)]
+    }`,
     `Déroulement : ${modalite?.label ?? 'à distance'}`,
     ...(zone
       ? [
@@ -110,7 +117,7 @@ function lignesClient(payload: OrderPayload, reference: string): string[] {
   if (!prestation) return [];
 
   const total = calculerTotal(prestation, payload.options, payload.modalite, payload.zone);
-  const ferme = modeCommande(prestation) === 'ferme';
+  const mode = modeCommande(prestation);
   const modalite = payload.modalite ? getModalite(payload.modalite) : undefined;
   const zone = payload.zone ? getZone(payload.zone) : undefined;
   // Le lien propre à la commande n'existe pas encore à cet instant : seule
@@ -128,9 +135,15 @@ function lignesClient(payload: OrderPayload, reference: string): string[] {
     '',
     mentionTva(),
     '',
-    ferme
-      ? 'Le montant ci-dessus est ferme. La facture vous parvient avant le début du traitement.'
-      : 'Le montant ci-dessus est un ordre de grandeur. Le montant ferme vous est communiqué après examen de votre dossier, et avant tout engagement de votre part.',
+    {
+      ferme:
+        'Le montant ci-dessus est ferme. La facture vous parvient avant le début du traitement.',
+      'apres-examen':
+        'Le montant ci-dessus est un ordre de grandeur. Le montant ferme vous est communiqué après examen de votre dossier, et avant tout engagement de votre part.',
+      recurrent:
+        'Il s’agit d’un abonnement mensuel. Le montant ci-dessus est dû chaque mois et facturé mensuellement. Il est résiliable pour la fin d’un mois, avec un préavis de trente jours, et aucune durée minimale ne s’applique.',
+      devis: 'Un devis vous est adressé avant tout engagement.',
+    }[mode],
     '',
     ...(zone
       ? [

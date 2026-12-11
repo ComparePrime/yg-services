@@ -279,6 +279,29 @@ export async function chiffreAffaires(annee = new Date().getFullYear()): Promise
   };
 }
 
+/* ------------------------------------------------------------------
+   Marqueurs : « ceci a déjà été traité »
+------------------------------------------------------------------- */
+
+/**
+ * Marque un identifiant comme traité, et dit s'il l'était déjà.
+ *
+ * Sert à rendre idempotent un traitement déclenché de l'extérieur. Stripe
+ * réessaie un webhook tant qu'il n'a pas reçu de réponse 2xx, et peut
+ * livrer le même événement plusieurs fois : sans marqueur, chaque
+ * nouvelle livraison renverrait un courriel de paiement.
+ *
+ * Renvoie `true` si c'est la première fois, `false` si c'était déjà vu.
+ */
+export async function marquerUneFois(espace: string, id: string): Promise<boolean> {
+  const p = await getPilote();
+  const cle = `__${espace}-${id}`.slice(0, 200);
+
+  if ((await p.lire(cle)) !== null) return false;
+  await p.ecrire(cle, new Date().toISOString());
+  return true;
+}
+
 /** Clé d'enregistrement des alertes déjà envoyées, pour ne pas les répéter. */
 const cleAlerte = (annee: number, seuil: number) => `__alerte-tva-${annee}-${seuil}`;
 

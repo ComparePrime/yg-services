@@ -480,6 +480,14 @@ export function OrderForm({ prestation }: { prestation: Prestation }) {
                 </p>
               ) : null}
 
+              {mode === 'recurrent' ? (
+                <p className="mt-5 rounded-xl border-l-[3px] border-accent-400 bg-accent-50/70 px-5 py-4 text-sm leading-relaxed text-ink-700">
+                  Il s’agit d’un abonnement mensuel : ce montant est dû chaque mois, et facturé
+                  mensuellement. Aucune durée minimale ne s’applique, et vous pouvez résilier pour
+                  la fin d’un mois avec un préavis de trente jours.
+                </p>
+              ) : null}
+
               <div className="mt-8 space-y-4">
                 <label className="flex cursor-pointer items-start gap-3">
                   <input
@@ -583,6 +591,11 @@ export function OrderForm({ prestation }: { prestation: Prestation }) {
           </p>
           {mode === 'apres-examen' ? (
             <p className="mt-1.5 text-sm text-ink-500">Montant ferme confirmé après examen.</p>
+          ) : null}
+          {mode === 'recurrent' ? (
+            <p className="mt-1.5 text-sm text-ink-500">
+              Abonnement mensuel, résiliable avec trente jours de préavis.
+            </p>
           ) : null}
 
           {options.length > 0 ? (

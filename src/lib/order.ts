@@ -26,11 +26,29 @@ export type ModeCommande =
   | 'ferme'
   /** Prix « dès » : montant confirmé après examen, puis facturé. */
   | 'apres-examen'
+  /** Abonnement mensuel : facturation récurrente, pas un paiement unique. */
+  | 'recurrent'
   /** Sur devis : aucune commande directe. */
   | 'devis';
 
 export function modeCommande(prestation: Prestation): ModeCommande {
   if (prestation.prix === null) return 'devis';
+  /**
+   * Une prestation facturée au mois N'EST PAS un paiement unique.
+   *
+   * Elle était auparavant classée `ferme`, ce qui l'orientait vers une
+   * session Stripe Checkout en `mode: 'payment'` : le client aurait payé
+   * un seul mois en croyant s'abonner, et rien n'aurait été prélevé
+   * ensuite. Le défaut était invisible tant que le paiement restait
+   * désactivé, et serait parti en production avec les clés.
+   *
+   * Tant que l'abonnement Stripe n'est pas réellement implémenté
+   * (`mode: 'subscription'`, prix récurrent, gestion des événements
+   * d'abonnement et de la résiliation à trente jours prévue par les
+   * conditions de prestation), ces prestations passent par la
+   * facturation, comme les montants à confirmer.
+   */
+  if (prestation.recurrence === 'mensuel') return 'recurrent';
   if (prestation.aPartirDe) return 'apres-examen';
   return 'ferme';
 }
