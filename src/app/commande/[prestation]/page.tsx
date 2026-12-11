@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
@@ -84,6 +85,11 @@ export default async function CommandePage({ params }: Params) {
           </p>
         </Container>
       </header>
+
+      {/* Stripe.js est chargé depuis le domaine de Stripe, jamais empaqueté
+          ni servi par ce site : c'est une exigence de conformité PCI. Il
+          n'est chargé que sur les pages de commande, pas sur tout le site. */}
+      <Script src="https://js.stripe.com/dahlia/stripe.js" strategy="afterInteractive" />
 
       <Section tone="white">
         <OrderForm prestation={prestation} />

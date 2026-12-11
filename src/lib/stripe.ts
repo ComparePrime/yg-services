@@ -62,8 +62,14 @@ export type DemandePaiement = {
 };
 
 /**
- * Crée une session de paiement et renvoie son identifiant et l'adresse de
- * redirection. Renvoie `null` si Stripe n'est pas configuré.
+ * Crée une session de paiement et renvoie son identifiant ainsi que le
+ * secret client du formulaire intégré. Renvoie `null` si Stripe n'est pas
+ * configuré.
+ *
+ * `ui_mode: 'form'` remplace la redirection vers une page Stripe : la
+ * session n'expose plus d'`url`, mais un `client_secret` que le
+ * navigateur utilise pour monter le formulaire. Les données de carte
+ * restent saisies dans un cadre servi par Stripe, jamais par ce site.
  */
 export async function creerSessionPaiement({
   prestation,
@@ -71,14 +77,25 @@ export async function creerSessionPaiement({
   reference,
   email,
   origin,
-}: DemandePaiement): Promise<{ id: string; url: string } | null> {
+}: DemandePaiement): Promise<{ id: string; clientSecret: string } | null> {
   const stripe = getStripe();
   if (!stripe) return null;
 
   const session = await stripe.checkout.sessions.create(
     {
+      // Paramètres fixés dans Checkout Studio.
+      ui_mode: 'form',
+      integration_identifier: 'custom_embedded_web_0001',
+      billing_address_collection: 'auto',
+      phone_number_collection: { enabled: false },
+      automatic_tax: { enabled: false },
+      submit_type: 'auto',
+      shipping_address_collection: { allowed_countries: ['CH'] },
+
+      // Paiement unique. `payment_method_collection` ne s'applique qu'aux
+      // abonnements : les prestations récurrentes ne passent pas par ici.
       mode: 'payment',
-      locale: 'fr',
+
       client_reference_id: reference,
       ...(email ? { customer_email: email } : {}),
       line_items: total.lignes.map((ligne) => ({
@@ -94,10 +111,17 @@ export async function creerSessionPaiement({
         metadata: { reference, prestation: prestation.slug },
       },
       metadata: { reference, prestation: prestation.slug },
-      success_url: `${origin}/commande/confirmation?ref=${encodeURIComponent(
+
+      /**
+       * Le formulaire intégré n'utilise ni `success_url` ni `cancel_url` :
+       * il n'y a plus de redirection vers Stripe, donc plus de retour
+       * depuis Stripe. `return_url` reprend la page de confirmation qui
+       * servait déjà de destination après paiement, avec le jeton de
+       * session que cette page vérifie côté serveur.
+       */
+      return_url: `${origin}/commande/confirmation?ref=${encodeURIComponent(
         reference,
       )}&session={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/assistance-administrative/${prestation.categorie}/${prestation.slug}?paiement=annule`,
     },
     {
       /**
@@ -114,7 +138,7 @@ export async function creerSessionPaiement({
     },
   );
 
-  return session.url ? { id: session.id, url: session.url } : null;
+  return session.client_secret ? { id: session.id, clientSecret: session.client_secret } : null;
 }
 
 export type EtatPaiement = {

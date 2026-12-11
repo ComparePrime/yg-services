@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { getOption, type Prestation } from '@/config/catalogue';
@@ -17,7 +17,55 @@ import {
   type Modalite,
 } from '@/config/intervention';
 
-type Statut = 'saisie' | 'envoi' | 'envoye' | 'erreur';
+type Statut = 'saisie' | 'envoi' | 'paiement' | 'envoye' | 'erreur';
+
+/**
+ * Apparence du formulaire intégré, telle que définie dans Checkout Studio.
+ */
+const APPARENCE = {
+  theme: 'stripe',
+  labels: 'auto',
+  inputs: 'spaced',
+  variables: {
+    borderRadius: '4px',
+    colorBackground: '#ffffff',
+    colorDanger: '#df1b41',
+    colorPrimary: '#0570de',
+    colorSuccess: '#00c853',
+    colorText: '#30313d',
+    fontFamily: 'default',
+    fontSizeBase: '16px',
+    spacingUnit: '4px',
+  },
+} as const;
+
+/** Stripe.js est chargé par une balise de script, pas par un paquet npm. */
+declare global {
+  interface Window {
+    Stripe?: (cle: string) => {
+      initCheckoutFormSdk: (options: { clientSecret: string; appearance?: unknown }) => {
+        createForm: (options: { layout: string }) => {
+          mount: (selecteur: string | HTMLElement) => void;
+          on: (evenement: string, gestionnaire: (e: unknown) => void) => void;
+        };
+        loadActions: () => Promise<{
+          type: string;
+          actions: { confirm: (options: { formConfirmEvent: unknown }) => Promise<unknown> };
+        }>;
+      };
+    };
+  }
+}
+
+/** Attend que Stripe.js soit disponible, sans bloquer indéfiniment. */
+async function attendreStripe(limiteMs = 15000): Promise<Window['Stripe'] | null> {
+  const debut = Date.now();
+  while (Date.now() - debut < limiteMs) {
+    if (typeof window !== 'undefined' && window.Stripe) return window.Stripe;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return null;
+}
 
 const inputClass =
   'w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-[15px] text-ink-900 placeholder:text-ink-400 transition focus:border-ink-400 focus:outline-none';
@@ -76,6 +124,8 @@ export function OrderForm({ prestation }: { prestation: Prestation }) {
   const [statut, setStatut] = useState<Statut>('saisie');
   const [messageServeur, setMessageServeur] = useState('');
   const [reference, setReference] = useState('');
+  const [clientSecret, setClientSecret] = useState('');
+  const conteneurPaiement = useRef<HTMLDivElement | null>(null);
 
   const total = useMemo(
     () => calculerTotal(prestation, options, modalite || undefined, zone || undefined),
@@ -181,21 +231,121 @@ export function OrderForm({ prestation }: { prestation: Prestation }) {
         return;
       }
 
-      // Si le paiement est actif, Stripe prend la suite. Le retour de
-      // navigateur ne vaut pas preuve : la page de confirmation vérifie
-      // l'état réel du paiement côté serveur.
-      if (data.paiement) {
-        window.location.href = data.paiement;
+      setReference(data.reference ?? '');
+
+      /**
+       * Si le paiement est actif, le serveur renvoie le secret du
+       * formulaire intégré. La commande est déjà enregistrée à ce stade :
+       * le paiement est une étape de plus, pas une condition. Le retour du
+       * formulaire ne vaut pas preuve de paiement — la page de
+       * confirmation vérifie l'état réel côté serveur.
+       */
+      if (data.clientSecret) {
+        setClientSecret(data.clientSecret);
+        setStatut('paiement');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
-      setReference(data.reference ?? '');
       setStatut('envoye');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
       setMessageServeur('La connexion a échoué. Merci de réessayer.');
       setStatut('erreur');
     }
+  }
+
+  /**
+   * Monte le formulaire de paiement intégré lorsque le secret arrive.
+   *
+   * Le formulaire est rendu par Stripe dans un cadre servi par son
+   * domaine : aucune donnée de carte n'atteint ce site ni son serveur.
+   */
+  useEffect(() => {
+    if (statut !== 'paiement' || !clientSecret) return;
+
+    const cle = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+    let annule = false;
+
+    (async () => {
+      if (!cle) {
+        // Sans clé publiable, le formulaire ne peut pas se monter. La
+        // commande est enregistrée : on le dit plutôt que de laisser un
+        // cadre vide, et la facture prend le relais.
+        console.error('[paiement] NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY est absente.');
+        if (!annule) setStatut('envoye');
+        return;
+      }
+
+      const Stripe = await attendreStripe();
+      if (annule) return;
+
+      if (!Stripe) {
+        console.error('[paiement] Stripe.js n’a pas pu être chargé.');
+        setStatut('envoye');
+        return;
+      }
+
+      try {
+        const checkout = Stripe(cle).initCheckoutFormSdk({
+          clientSecret,
+          appearance: APPARENCE,
+        });
+
+        const form = checkout.createForm({ layout: 'expanded' });
+        if (!conteneurPaiement.current) return;
+        form.mount(conteneurPaiement.current);
+
+        const actions = await checkout.loadActions();
+        if (annule) return;
+
+        if (actions.type === 'success') {
+          form.on('confirm', async (evenement) => {
+            try {
+              await actions.actions.confirm({ formConfirmEvent: evenement });
+            } catch (error) {
+              console.error('[paiement] Confirmation refusée', error);
+              setMessageServeur(
+                'Le paiement n’a pas abouti. Votre commande reste enregistrée et la facture vous sera adressée.',
+              );
+            }
+          });
+        }
+      } catch (error) {
+        console.error('[paiement] Formulaire non monté', error);
+        if (!annule) setStatut('envoye');
+      }
+    })();
+
+    return () => {
+      annule = true;
+    };
+  }, [statut, clientSecret]);
+
+  if (statut === 'paiement') {
+    return (
+      <div className="mx-auto max-w-xl">
+        <p className="font-display text-2xl text-ink-900">Régler votre commande</p>
+        {reference ? (
+          <p className="mt-3 text-[15px] text-ink-600">
+            Référence <span className="font-medium text-ink-900">{reference}</span> —{' '}
+            {formatChf(total.tva.total)}
+          </p>
+        ) : null}
+        <p className="mt-2 text-sm leading-relaxed text-ink-500">
+          Votre commande est déjà enregistrée. Le formulaire ci-dessous est servi par Stripe :
+          aucune donnée de carte ne transite par ce site.
+        </p>
+
+        <div ref={conteneurPaiement} id="checkout-form" className="mt-8" />
+
+        {messageServeur ? (
+          <p role="alert" className="mt-6 rounded-xl bg-red-50 px-5 py-4 text-sm text-red-800">
+            {messageServeur}
+          </p>
+        ) : null}
+      </div>
+    );
   }
 
   if (statut === 'envoye') {

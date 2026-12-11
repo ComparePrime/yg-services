@@ -169,7 +169,9 @@ export async function POST(request: Request) {
         // L'identifiant de session est conservé afin de rapprocher le
         // paiement de la commande sans intervention manuelle.
         await majCommande(reference, { stripeSession: session.id });
-        return NextResponse.json({ ok: true, reference, paiement: session.url });
+        // Le formulaire intégré se monte dans le navigateur à partir de
+        // ce secret : il n'y a plus d'adresse de redirection à renvoyer.
+        return NextResponse.json({ ok: true, reference, clientSecret: session.clientSecret });
       }
     } catch (error) {
       // Un échec de paiement ne perd pas la commande : elle est déjà
