@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { lireEvenementWebhook, webhookConfigure } from '@/lib/stripe';
 import { notifierPaiement } from '@/lib/order-mailer';
-import { lireCommande, majCommande, marquerUneFois } from '@/lib/store';
+import { dejaTraite, lireCommande, majCommande, marquerTraite } from '@/lib/store';
 import { verifierSeuilTva } from '@/lib/alerte-tva';
 
 export const runtime = 'nodejs';
@@ -32,25 +32,20 @@ export async function POST(request: Request) {
   }
 
   /**
-   * Déduplication : Stripe réessaie un webhook tant qu'il n'a pas reçu de
-   * 2xx, et peut livrer deux fois le même événement. Sans ce marqueur, une
-   * seconde livraison renverrait un courriel de paiement pour une commande
-   * déjà traitée. La mise à jour de la commande, elle, est naturellement
-   * idempotente ; c'est la notification qui ne l'est pas.
-   *
-   * En cas d'échec du marquage, on continue : mieux vaut un courriel en
-   * double qu'un paiement non enregistré.
+   * Déduplication. Le marquage vient APRÈS le traitement, pas avant :
+   * marquer d'abord ferait sauter l'événement à la nouvelle tentative de
+   * Stripe si le traitement échouait entre-temps, et le paiement ne
+   * serait jamais enregistré. Voir dejaTraite dans src/lib/store.ts.
    */
-  let premiereLivraison = true;
   try {
-    premiereLivraison = await marquerUneFois('stripe-event', evenement.id);
+    if (await dejaTraite('stripe-event', evenement.id)) {
+      console.info(`[stripe] Événement ${evenement.id} déjà traité, ignoré.`);
+      return NextResponse.json({ received: true, duplicate: true });
+    }
   } catch (error) {
-    console.error('[stripe] Marqueur d’événement indisponible', error);
-  }
-
-  if (!premiereLivraison) {
-    console.info(`[stripe] Événement ${evenement.id} déjà traité, ignoré.`);
-    return NextResponse.json({ received: true, duplicate: true });
+    // Marqueur illisible : on traite quand même. Un courriel en double
+    // vaut mieux qu'un paiement non enregistré.
+    console.error('[stripe] Marqueur d’événement illisible', error);
   }
 
   if (evenement.type === 'checkout.session.completed') {
@@ -115,6 +110,15 @@ export async function POST(request: Request) {
         console.error('[tva] Vérification du seuil impossible', error);
       }
     }
+  }
+
+  // Traitement abouti : l'événement peut être marqué. Un échec de
+  // marquage n'invalide pas le traitement, il expose seulement à un
+  // doublon si Stripe rejoue.
+  try {
+    await marquerTraite('stripe-event', evenement.id);
+  } catch (error) {
+    console.error('[stripe] Marquage d’événement impossible', error);
   }
 
   return NextResponse.json({ received: true });

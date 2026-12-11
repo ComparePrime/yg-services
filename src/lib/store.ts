@@ -284,23 +284,34 @@ export async function chiffreAffaires(annee = new Date().getFullYear()): Promise
 ------------------------------------------------------------------- */
 
 /**
- * Marque un identifiant comme traité, et dit s'il l'était déjà.
+ * Déduplication d'un traitement déclenché de l'extérieur.
  *
- * Sert à rendre idempotent un traitement déclenché de l'extérieur. Stripe
- * réessaie un webhook tant qu'il n'a pas reçu de réponse 2xx, et peut
- * livrer le même événement plusieurs fois : sans marqueur, chaque
- * nouvelle livraison renverrait un courriel de paiement.
+ * Stripe réessaie un webhook tant qu'il n'a pas reçu de 2xx et peut
+ * livrer le même événement plusieurs fois : sans garde, chaque livraison
+ * renverrait un courriel de paiement.
  *
- * Renvoie `true` si c'est la première fois, `false` si c'était déjà vu.
+ * LECTURE ET MARQUAGE SONT SÉPARÉS, ET C'EST ESSENTIEL. Marquer avant de
+ * traiter paraît plus simple, mais si le traitement échoue ensuite, la
+ * nouvelle tentative de Stripe voit le marqueur, saute l'événement, et le
+ * paiement n'est jamais enregistré. Le marquage doit donc suivre le
+ * traitement réussi, jamais le précéder.
+ *
+ * Le compromis assumé est l'inverse : si le marquage échoue après un
+ * traitement réussi, Stripe peut rejouer l'événement et un second
+ * courriel partir. Un courriel en double se remarque et se corrige ; un
+ * paiement perdu, non.
  */
-export async function marquerUneFois(espace: string, id: string): Promise<boolean> {
+export async function dejaTraite(espace: string, id: string): Promise<boolean> {
   const p = await getPilote();
-  const cle = `__${espace}-${id}`.slice(0, 200);
-
-  if ((await p.lire(cle)) !== null) return false;
-  await p.ecrire(cle, new Date().toISOString());
-  return true;
+  return (await p.lire(cleTraitement(espace, id))) !== null;
 }
+
+export async function marquerTraite(espace: string, id: string): Promise<void> {
+  const p = await getPilote();
+  await p.ecrire(cleTraitement(espace, id), new Date().toISOString());
+}
+
+const cleTraitement = (espace: string, id: string) => `__${espace}-${id}`.slice(0, 200);
 
 /** Clé d'enregistrement des alertes déjà envoyées, pour ne pas les répéter. */
 const cleAlerte = (annee: number, seuil: number) => `__alerte-tva-${annee}-${seuil}`;
