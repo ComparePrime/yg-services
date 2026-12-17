@@ -18,18 +18,25 @@ const OUT = process.env.SCREENSHOT_DIR ?? '.';
 const b = await chromium.launch();
 const pbs = [];
 
-// La liste suit le contenu de content/blog.
-const articles = [
-  'aides-frais-creche-vaud-2027',
-  'franchise-minimale-400-francs',
-  'grossesse-franchise-quote-part-2027',
-  'documents-declaration-impots-vaud',
-  'contester-decompte-charges-locatives',
-  'demander-baisse-de-loyer-suisse',
-  'changement-adresse-suisse-demarches',
-  'combien-coute-creation-site-internet-suisse',
-  'referencement-local-entreprise-vaudoise',
-];
+// La liste est lue depuis content/blog : un nouvel article est couvert
+// sans qu'on ait à penser à l'ajouter ici. Les brouillons sont écartés,
+// puisqu'ils ne sont pas servis.
+const fs = r('node:fs');
+const path = r('node:path');
+const DOSSIER = path.join(process.cwd(), 'content', 'blog');
+
+const articles = fs
+  .readdirSync(DOSSIER)
+  .filter((f) => f.endsWith('.md'))
+  .filter((f) => !/^draft:\s*true\s*$/m.test(fs.readFileSync(path.join(DOSSIER, f), 'utf8')))
+  .map((f) => f.replace(/\.md$/, ''))
+  .sort();
+
+if (articles.length === 0) {
+  console.error('Aucun article trouvé dans content/blog.');
+  process.exit(1);
+}
+console.log(`${articles.length} articles publiés à vérifier.`);
 
 for (const vp of [{w:390,n:'mobile'},{w:1280,n:'bureau'}]) {
   console.log(`\n=== ${vp.n} ${vp.w}px ===`);
